@@ -11,13 +11,19 @@ JetBrains issue tracker as [RUST-19682][RUST-19682].
 
 ## Solution
 
-A `cargo` / `rustc` / `rustfmt` wrapper. On workspace-wide commands
-it strips `--workspace`, limits the run to packages matching
-configured name prefixes with `-p`, and hands off to the real tools
-in `~/.cargo/bin/`. Activity is written to
+A `cargo` wrapper. On workspace-wide commands it strips
+`--workspace`, limits the run to packages matching configured name
+prefixes with `-p`, and hands off to the real cargo in
+`~/.cargo/bin/`. Activity is written to
 `~/.cargo-for-rust-rover.log`.
 
 ## Configuration
+
+Run `./build.sh` to compile the wrapper and populate `bin/`:
+
+- `cargo` — wrapper
+- `rustc` / `rustfmt` / `rustup` — symlinks to `~/.cargo/bin/`
+  so RustRover can read the toolchain and download stdlib sources
 
 In RustRover, set **Settings → Rust → Toolchain location** to this
 repo's `bin/` directory so the IDE uses the wrappers there.

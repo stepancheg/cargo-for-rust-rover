@@ -62,18 +62,14 @@ fn maybe_overwrite_rust_rover_cargo_check_workspace(
 
 fn main() -> anyhow::Result<()> {
     let args: Vec<String> = env::args().collect();
-    let argv0 =
-        env::var("CARGO_FOR_RUST_ROVER_ARGV0").context("CARGO_FOR_RUST_ROVER_ARGV0 is not set")?;
-    anyhow::ensure!(!argv0.is_empty(), "CARGO_FOR_RUST_ROVER_ARGV0 is empty");
-    let name = Path::new(&argv0)
+    let argv0 = args.first().context("argv0 is missing")?;
+    anyhow::ensure!(!argv0.is_empty(), "argv0 is empty");
+    let name = Path::new(argv0)
         .file_name()
         .and_then(|s| s.to_str())
-        .context("CARGO_FOR_RUST_ROVER_ARGV0 has no file name")?
+        .context("argv0 has no file name")?
         .to_owned();
-    anyhow::ensure!(
-        !name.is_empty(),
-        "CARGO_FOR_RUST_ROVER_ARGV0 file name is empty"
-    );
+    anyhow::ensure!(!name.is_empty(), "argv0 file name is empty");
     let home = env::var("HOME").context("HOME is not set")?;
     let log_path = format!("{home}/.cargo-for-rust-rover.log");
     let mut log = Logger::open(&log_path);
